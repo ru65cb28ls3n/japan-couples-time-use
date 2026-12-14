@@ -1,0 +1,187 @@
+#dash-root{--dash-gutter:0}
+.ws{--bg:#FAF9F5;--ink:#141413;--ink2:#3D3D3A;--mut:#73726C;--line:#DEDCD1;--card:#F5F4ED;--h:#2E8C88;--w:#3C4A78;--paid:#788C5D;--house:#918BD6;--child:#E9A84F;--sleep:#BDBAAE;--free:#E8E6DC;--ref:#87867F;
+ --serif:var(--font-anthropic-serif),Georgia,"Times New Roman",serif;
+ --sans:var(--font-anthropic-sans),system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+ color-scheme:light;background-color:var(--bg);color:var(--ink);font-family:var(--sans);
+ background-image:linear-gradient(rgba(209,207,197,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(209,207,197,.28) 1px,transparent 1px);background-size:32px 32px;overflow-x:clip}
+.ws *{box-sizing:border-box;min-width:0}
+.ws p{margin:0 0 1em}
+.ws .wrap{max-width:none;margin:0;padding:0 clamp(24px,5vw,88px)}
+.ws .col{max-width:720px;margin:0 auto;padding:0 24px}
+/* Chapter headings and lead text share the left edge of the charts and cards */
+.ws .col.lead{max-width:none;margin:0;padding:0 clamp(24px,5vw,88px)}
+.ws .col.lead>h2,.ws .col.lead>h3{max-width:1100px}
+/* Sub-headings inside a chapter: space above, a full-width rule and large type mark a new topic */
+.ws .col.lead:has(>h3:first-child){margin-top:clamp(96px,9vw,160px) !important;margin-bottom:48px}
+.ws .col.lead>h3:first-child{max-width:none;font-size:clamp(26px,calc(6px + 2.1vw),50px);line-height:1.25;padding-top:28px;border-top:2px solid var(--ink);margin:0}
+.ws .col.lead .prose,.ws #tool .prose{max-width:760px;font-size:clamp(20px,2vw,25px);line-height:1.55;color:var(--ink)}
+.ws .col.lead .prose p,.ws #tool .prose p{margin:0}
+.ws .prose{font-family:var(--serif);font-size:19px;line-height:1.65;color:var(--ink)}
+.ws .msg{margin:128px 0 0;padding:clamp(72px,9vw,136px) clamp(24px,5vw,88px);background:#FFFFFF;border-top:1px solid #C2C0B6;border-bottom:1px solid #C2C0B6;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);column-gap:clamp(32px,5vw,96px);align-items:start}
+.ws .msg>*{grid-column:2}
+.ws .msg .m-lab{grid-column:1;grid-row:1/span 3;font-family:var(--serif);font-size:clamp(26px,2.8vw,40px);line-height:1.2;color:var(--ink);margin:0;padding-top:20px;border-top:3px solid var(--ink)}
+.ws .msg .m-head{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,46px);line-height:1.25;color:var(--ink);margin:0 0 30px}
+.ws .msg .m-body{font-family:var(--serif);font-size:20px;line-height:1.65;color:var(--ink);max-width:760px}
+@media (max-width:860px){.ws .msg{grid-template-columns:minmax(0,1fr)}.ws .msg>*,.ws .msg .m-lab{grid-column:1;grid-row:auto}.ws .msg .m-lab{justify-self:start;margin-bottom:26px;padding-right:28px}}
+.ws .msg .m-body p:last-child{margin-bottom:0}
+.ws .msg .m-body b{font-weight:700;font-variant-numeric:tabular-nums}
+.ws .prose b{font-weight:700;color:var(--ink);font-family:var(--serif);font-variant-numeric:tabular-nums}
+.ws h1,.ws h2,.ws h3{font-family:var(--serif);font-weight:400;color:var(--ink);letter-spacing:-.005em}
+.ws h1,.ws h2,.ws h3,.ws .m-head,.ws .q-h{text-wrap:balance}
+.ws .prose,.ws .card,.ws .m-body,.ws .rec{text-wrap:pretty;hanging-punctuation:first allow-end}
+.ws h1{font-size:clamp(32px,3.9vw,50px);line-height:1.15;margin:0 0 30px}
+.ws h2{font-size:clamp(30px,4vw,52px);line-height:1.15;margin:0 0 26px}
+.ws h3{font-size:clamp(22px,2.6vw,30px);line-height:1.25;margin:0 0 18px}
+.ws .kicker{font-family:var(--sans);font-size:clamp(20px,2.2vw,26px);line-height:1.3;font-weight:700;color:var(--ink);margin:0 0 20px;padding-top:18px;border-top:2px solid var(--ink);display:inline-block;letter-spacing:.01em}
+.ws .pill{font-family:var(--sans);font-size:14px;line-height:20px;color:var(--ink2);background:transparent;border:1px solid #C2C0B6;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:36px}
+.ws .pill:hover{background:#F0EEE6;border-color:#87867F;color:var(--ink)}
+.ws .pill:focus-visible,.ws input:focus-visible,.ws select:focus-visible{outline:2px solid var(--h);outline-offset:2px}
+.ws .note{font-family:var(--sans);font-size:13px;line-height:1.6;color:#5E5D59}
+.ws .note.sup p{margin:0 0 .7em}
+.ws .ph{font-family:var(--sans);font-size:13px;color:var(--mut);padding:24px 0}
+.ws .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.6;color:var(--ink2);box-shadow:0 4px 14px rgba(0,0,0,.08);white-space:nowrap;z-index:5}
+.ws svg text{font-family:var(--sans)}
+.ws .ax text{font-size:15px;fill:#3D3D3A}
+.ws .ax line,.ws .ax path{stroke:#C9C6BB;stroke-width:1.2}
+/* hero */
+.ws .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;min-height:86vh;padding:56px 0}
+.ws .hero-art{min-height:420px}
+.ws .hero-txt .prose{font-size:19px}
+.ws .hero-txt h1{margin-bottom:18px}
+.ws .dek{font-family:var(--serif);font-size:clamp(21px,2.1vw,28px);line-height:1.35;color:var(--ink);margin:0 0 30px;padding-bottom:24px;border-bottom:1px solid #C2C0B6;text-wrap:balance}
+@media screen and (min-width:901px){.ws .dek{font-size:clamp(21px,calc(7px + 1.3vw),36px)}}
+.ws .prose .aud{font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.ws .hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+@media (max-width:860px){.ws .hero{grid-template-columns:minmax(0,1fr);gap:28px;min-height:0;padding:40px 0}.ws .hero-txt{order:-1}.ws .hero-art{min-height:300px}}
+@media (prefers-reduced-motion:no-preference){.ws .sq{animation:wsfade .9s var(--cds-ease-out,ease-out) both}@keyframes wsfade{from{opacity:0}}}
+/* sections */
+.ws section.ch{padding:136px 0 40px}
+.ws .lead{margin-bottom:40px}
+.ws .rule{border:0;border-top:1px solid var(--line);margin:0}
+/* scrolly */
+.ws .scrolly{position:relative;margin:0 auto}
+.ws .sfig{position:sticky;top:7vh;height:80vh;display:flex;flex-direction:column;padding-left:440px}
+.ws .sfig .chart{flex:1;min-height:320px;position:relative}
+.ws .steps{position:relative;margin-top:-80vh;pointer-events:none;z-index:2}
+.ws .step{min-height:92vh;display:flex;align-items:center}
+.ws .step:last-child{min-height:84vh}
+.ws .card{pointer-events:auto;max-width:400px;background:rgba(245,244,237,.97);border:1px solid #C2C0B6;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.05);padding:24px 26px;font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--ink);transition:opacity .4s}
+.ws .step:not(.on) .card{opacity:.55}
+.ws .card h4{font-family:var(--sans);font-size:19px;font-weight:700;color:var(--ink);margin:0 0 10px}
+.ws .card b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.ws .card .note{margin:10px 0 0}
+@media (max-width:900px){.ws .sfig{padding-left:0;top:0;height:62vh}.ws .steps{margin-top:-62vh}.ws .step{align-items:flex-end;padding-bottom:4vh}.ws .card{max-width:none;width:100%}.ws .step:not(.on) .card{opacity:1}}
+.ws .chart-title{font-family:var(--sans);font-size:clamp(19px,1.7vw,23px);line-height:1.4;font-weight:700;color:var(--ink);margin:0 0 12px}
+.ws .chart-title span{font-weight:400;color:#5E5D59;font-size:.82em;margin-left:.6em}
+.ws .legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:17px;color:var(--ink);margin:0 0 14px}
+.ws .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+.ws .legend i.dot{border-radius:50%}
+.ws .figcap{margin-top:10px}
+.ws .chart-s{position:relative;min-height:200px}
+.ws .scrolly.center .sfig{justify-content:center;justify-content:safe center}
+.ws .scrolly.center .sfig .chart{flex:none;min-height:0}
+.ws #fig-job{min-height:300px}
+.ws #fig-cond{height:420px}
+.ws #fig-empjob{min-height:240px}
+/* Recommendations: one per row, like a table in a policy brief. Rules and type size set the hierarchy.
+   Number on the left, the recommendation and who owns it in the middle, the finding and what to change on the right */
+.ws .recs{margin-top:40px;border-bottom:1px solid var(--ink)}
+.ws .rec{display:grid;grid-template-columns:72px minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"n rd rf" "n rd rh" "n who rh";column-gap:clamp(28px,4vw,64px);padding:34px 0 40px;border-top:1px solid var(--ink)}
+.ws .rec:first-child{border-top-width:2px}
+.ws .rec>*{align-self:start}
+.ws .rec .n{grid-area:n;font-family:var(--serif);font-size:44px;line-height:1;color:var(--ink);margin:0}
+.ws .rec .rd{grid-area:rd}.ws .rec .rf{grid-area:rf}.ws .rec .rh{grid-area:rh;margin-top:22px}.ws .rec .who{grid-area:who}
+.ws .rec .lab{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
+.ws .rec .do{font-family:var(--serif);font-size:clamp(22px,2vw,27px);line-height:1.35;color:var(--ink);margin:0 0 22px}
+.ws .rec .who{font-family:var(--sans);font-size:14px;line-height:1.6;color:var(--ink2);margin:0}
+.ws .rec .find{font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--ink);margin:0}
+.ws .rec .how{font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--ink);margin:0}
+@media (max-width:900px){.ws .rec{grid-template-columns:44px minmax(0,1fr);grid-template-rows:none;grid-template-areas:"n rd" "n who" "n rf" "n rh";row-gap:0}.ws .rec .n{font-size:34px}.ws .rec .who{margin-bottom:24px}}
+/* The recommendations sit on the same white band as the summaries; numbers in the calm accent red */
+.ws .recs{margin:44px calc(-1 * clamp(24px,5vw,88px)) 0;padding:52px clamp(24px,5vw,88px) 60px;background:#FFFFFF;border-top:1px solid #C2C0B6;border-bottom:1px solid #C2C0B6}
+.ws .rec:last-child{border-bottom:1px solid var(--ink)}
+.ws .rec .n{color:#A8564A;font-size:52px}
+/* Tiles under each number, in the charts' colors. The two rows stand for the two parents:
+   1 childcare for both, 2 earning for both, 3 the same breakdown for each parent */
+.ws .rec{--t:clamp(13px,1.05vw,19px);grid-template-columns:calc(6 * var(--t) + 20px) minmax(0,1.05fr) minmax(0,1fr)}
+.ws .rec .em{display:grid;grid-template-columns:repeat(6,var(--t));grid-auto-rows:var(--t);column-gap:4px;row-gap:6px;margin-top:22px}
+/* Like the opening tiles: a slightly lighter square inside each tile */
+.ws .rec .em i{display:block;border-radius:2px;background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)) 50% 45%/60% 62% no-repeat,var(--k)}
+.ws #rec1 .em i{--k:var(--child)}
+.ws #rec2 .em i{--k:var(--paid)}
+.ws #rec3 .em i:nth-child(6n+1),.ws #rec3 .em i:nth-child(6n+2){--k:var(--paid)}
+.ws #rec3 .em i:nth-child(6n+3),.ws #rec3 .em i:nth-child(6n+4){--k:var(--house)}
+.ws #rec3 .em i:nth-child(6n+5),.ws #rec3 .em i:nth-child(6n){--k:var(--child)}
+@media (max-width:900px){.ws .rec{--t:8px;grid-template-columns:calc(6 * var(--t) + 20px) minmax(0,1fr)}.ws .rec .em{margin-top:14px;row-gap:4px}}
+/* tool */
+.ws .tool{background:#F5F4ED;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:88px 0 72px}
+.ws .my-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,4vw,72px);align-items:start}
+.ws .q{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;padding:26px 0 28px;border-top:1px solid #C9C6BB}
+.ws .q-n{font-family:var(--serif);font-size:34px;line-height:1;margin:0;color:var(--ink)}
+.ws .q-h{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2vw,26px);line-height:1.3;margin:0 0 16px}
+.ws .q-sub{font-size:15px;line-height:1.6;color:var(--ink2);margin:-6px 0 16px}
+.ws .chips{display:flex;flex-wrap:wrap;gap:8px}
+.ws .chips button{font:16px var(--sans);color:var(--ink);background:transparent;border:1px solid #BDBAAE;border-radius:999px;padding:9px 16px;cursor:pointer;min-height:40px}
+.ws .chips button:hover{border-color:var(--ink)}
+.ws .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ws .tabs{display:flex;gap:4px;border-bottom:1px solid #C9C6BB;margin:0 0 18px}
+.ws .tabs button{font:16px var(--sans);color:var(--ink2);background:transparent;border:0;border-bottom:3px solid transparent;padding:10px 14px 9px;margin-bottom:-1px;cursor:pointer}
+.ws .tabs button[aria-pressed=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.ws .people{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.ws .person .name{font:22px var(--serif);color:var(--ink);background:transparent;border:0;border-bottom:1px dashed #BDBAAE;width:100%;padding:2px 0 6px;margin:0 0 6px}
+.ws .person .name:focus-visible{outline:none;border-bottom:1px solid var(--ink)}
+.ws .row{display:grid;grid-template-columns:minmax(0,1fr) 36px 7.4em 36px;align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ws .row .lab{font-size:15px;color:var(--ink)}
+.ws .row .lab i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.ws .row b{text-align:center;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.ws .stp{width:36px;height:36px;border-radius:50%;border:1px solid #BDBAAE;background:transparent;color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.ws .stp:hover{border-color:var(--ink);background:#EFEDE4}
+.ws .my-acts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+.ws .lnk{background:none;border:0;padding:0;font:15px var(--sans);color:var(--ink2);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.ws .lnk:hover{color:var(--ink)}
+.ws .my-out{position:sticky;top:6vh;padding-top:26px;border-top:1px solid #C9C6BB}
+.ws .my-sum{font-family:var(--serif);font-size:20px;line-height:1.6;color:var(--ink);margin:14px 0 16px}
+.ws .warn{color:#B04A3F}
+@media (max-width:1000px){.ws .my-grid{grid-template-columns:minmax(0,1fr)}.ws .my-out{position:static}}
+@media (max-width:560px){.ws .people{grid-template-columns:minmax(0,1fr)}}
+/* appendix */
+.ws details{border-top:1px solid var(--line);padding:18px 0}
+.ws summary{cursor:pointer;font-family:var(--serif);font-size:22px;color:var(--ink)}
+.ws details ul{font-size:15px;line-height:1.7;color:var(--ink2);padding-left:1.2em;margin:14px 0 0}
+.ws footer{padding:56px 0 80px}
+/* On large screens the type grows with the layout (as is up to 1440px wide, then up to about 1.3x) */
+@media screen and (min-width:901px){
+.ws h1{font-size:clamp(32px,calc(8px + 2.9vw),64px)}
+.ws h2{font-size:clamp(30px,calc(8px + 3vw),66px)}
+.ws h3{font-size:clamp(22px,calc(6px + 1.67vw),38px)}
+.ws .kicker{font-size:clamp(20px,calc(9px + 1.15vw),31px)}
+.ws .prose,.ws .hero-txt .prose{font-size:clamp(19px,calc(8.8px + .71vw),24.7px)}
+.ws .col.lead .prose,.ws #tool .prose{font-size:clamp(20px,calc(11.5px + .94vw),32px);max-width:32em}
+.ws .msg .m-lab{font-size:clamp(26px,calc(8px + 2.2vw),48px)}
+.ws .msg .m-head{font-size:clamp(28px,calc(8px + 2.6vw),58px)}
+.ws .msg .m-body{font-size:clamp(20px,calc(9.2px + .75vw),26px);max-width:36em}
+.ws .card,.ws .card h4{font-size:clamp(19px,calc(5px + .98vw),28px)}
+.ws .card{max-width:clamp(400px,calc(40px + 25vw),640px);padding:clamp(24px,calc(4px + 1.4vw),36px) clamp(26px,calc(6px + 1.4vw),40px)}
+.ws .sfig{padding-left:calc(clamp(400px,calc(40px + 25vw),640px) + clamp(40px,3vw,72px))}
+/* The tile chart of the wife's work status carries a lot, so on desktop its pinned frame takes almost the full screen height */
+.ws #card-job .sfig{top:4vh;height:92vh}
+.ws #card-job .steps{margin-top:-92vh}
+.ws .chart-title{font-size:clamp(19px,calc(10.5px + .87vw),29px)}
+.ws .legend{font-size:clamp(17px,calc(7.8px + .64vw),22px)}
+.ws .note{font-size:clamp(13px,calc(6px + .49vw),16.9px)}
+.ws .pill{font-size:clamp(14px,calc(6.4px + .53vw),18.2px)}
+.ws .ax text{font-size:clamp(15px,calc(6.9px + .56vw),19.5px)}
+.ws .rec .do{font-size:clamp(22px,calc(12px + 1.04vw),34px)}
+.ws .rec .lab{font-size:clamp(13px,calc(6px + .49vw),16.9px)}
+.ws .rec .who{font-size:clamp(14px,calc(6.4px + .53vw),18.2px)}
+.ws .rec .find{font-size:clamp(17px,calc(7.8px + .64vw),22px)}
+.ws .rec .how{font-size:clamp(16px,calc(7.4px + .6vw),20.8px)}
+.ws .q-h{font-size:clamp(22px,calc(12px + .97vw),32px)}
+.ws .q-sub,.ws .row .lab,.ws .lnk,.ws details ul{font-size:clamp(15px,calc(6.9px + .56vw),19.5px)}
+.ws .chips button,.ws .tabs button{font-size:clamp(16px,calc(7.4px + .6vw),20.8px)}
+.ws .row b{font-size:clamp(17px,calc(7.8px + .64vw),22px)}
+.ws .my-sum{font-size:clamp(20px,calc(9.2px + .75vw),26px)}
+.ws summary{font-size:clamp(22px,calc(10px + .83vw),28.6px)}
+.ws .person .name{font-size:clamp(22px,calc(10px + .83vw),28.6px)}
+}
+@media print{.ws{background-image:none}.ws .sfig{position:static;height:auto;padding-left:0}.ws .sfig .chart{min-height:380px}.ws .steps{margin-top:16px}.ws .step{min-height:0;padding:6px 0}.ws .card,.ws .step .card{opacity:1;max-width:none}.ws .hero{min-height:0}.ws .scrolly{break-before:page}}

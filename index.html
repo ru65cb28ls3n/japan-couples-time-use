@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do Japanese couples raising children spend their day?</title>
+<meta name="description" content="A data story on how husbands and wives raising children in Japan divide paid work, housework and childcare, built from the Survey on Time Use and Leisure Activities.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>html,body{margin:0;background:#FAF9F5}:root{--font-anthropic-serif:"Source Serif 4";--font-anthropic-sans:"Inter"}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="data.js"></script>
+<script src="shim.js"></script>
+</head>
+<body>
+<div class="ws" lang="en">
+
+<header class="wrap">
+ <div class="hero" id="top">
+  <div class="hero-art" id="hero-art" data-draw="hero" data-source="day" role="img" aria-label="A pattern of 15-minute tiles showing a dual-earner couple's day, and a drawing of two pairs of hands holding a baby together">—</div>
+  <div class="hero-txt">
+   <h1 id="title">How do Japanese couples raising children spend their day?</h1>
+   <p class="dek">Who does the childcare and housework?</p>
+   <div class="prose">
+    <p>For decades in Japan, the norm was that husbands worked long hours outside the home while wives looked after the house and the children. Dual-earner couples have since become far more common: among couples where the husband is an employee, the share in which both spouses work rose from just over 40% in 1986 to about 70% in 2021.</p>
+    <p>Even so, wives still do most of the housework and childcare. In 2015 the government set a target for fathers of young children: 2 hours 30 minutes of housework and childcare a day by 2020, to narrow that gap.</p>
+    <p>But looking only at how little housework fathers do misses something, because raising children takes both earning and caring. This page uses the data to follow husbands and wives through the whole day. When paid work, housework and childcare are added together, who carries how much? How is the time spent directly with children divided? And what changes when a wife takes a job? We take each in turn.</p>
+    <p class="aud">This page is written for couples who are raising children now or will be, and for the policymakers responsible for childcare and employment policy.</p>
+   </div>
+   <div class="hero-btns">
+    <button class="pill go" data-go="ch1">Start reading ↓</button>
+    <button class="pill go" data-go="tool">Map your day ↓</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<hr class="rule">
+
+<!-- 1 -->
+<section class="ch" id="ch1">
+ <div class="col lead">
+  <p class="kicker">1 — The number the government tracked</p>
+  <h2 id="ch1-h">Fathers’ housework and childcare tripled in 25 years.<br>That alone doesn’t tell us whether the split is fair</h2>
+ </div>
+ <div class="wrap scrolly" data-fig="trend">
+  <div class="sfig">
+   <p class="chart-title" id="title-trend">Housework and childcare, husbands and wives with a child under 6<span>Per day, 1996–2021</span></p>
+   <div class="legend"><span><i class="dot" style="background:var(--h)"></i>Husband (father)</span><span><i class="dot" style="background:var(--w)"></i>Wife (mother)</span><span><i style="background:none;border-top:2px dashed var(--ref);height:0;width:16px"></i>Government target</span></div>
+   <div class="chart" id="fig-trend" data-draw="trend" data-source="trend" data-embeddable>—</div>
+   <p class="note figcap">Housework and childcare = housework, nursing and care, childcare and shopping combined. Daily average over the whole week. Married couples living with their children, youngest child under 6. Source: Statistics Bureau of Japan, Survey on Time Use and Leisure Activities (1996–2021). Target from the Fourth Basic Plan for Gender Equality (2015).</p>
+  </div>
+  <div class="steps">
+   <div class="step" data-i="0"><div class="card">In 1996, fathers spent <b data-draw="v" data-source="trend" data-field="夫_表示" data-where="年=1996">—</b> a day on housework and childcare. By 2021 that had risen to <b data-draw="v" data-source="trend" data-field="夫_表示" data-where="年=2021">—</b>, <b data-draw="v" data-source="trend" data-field="夫_1996年比" data-where="年=2021">—</b> times as much.</div></div>
+   <div class="step" data-i="1"><div class="card">In 2015, the government set a target of 2 hours 30 minutes a day by 2020. In 2021, fathers were still <b data-draw="v" data-source="trend" data-field="目標との差_表示" data-where="年=2021">—</b> short.</div></div>
+   <div class="step" data-i="2"><div class="card">Mothers, meanwhile, spent <b data-draw="v" data-source="trend" data-field="妻_表示" data-where="年=2021">—</b>. The gap with fathers was <b data-draw="v" data-source="trend" data-field="妻と夫の差_表示" data-where="年=2021">—</b> a day, not much narrower than the <b data-draw="v" data-source="trend" data-field="妻と夫の差_表示" data-where="年=1996">—</b> of 1996.<br><br>But these figures leave out paid work. Whether the gap is fair can’t be judged without looking at the whole day.</div></div>
+  </div>
+ </div>
+ <div class="msg" id="msg1">
+  <p class="m-lab">What this number shows, and what it doesn’t</p>
+  <h3 class="m-head">Fathers’ time has tripled,<br>yet a wide gap with mothers remains.<br>On its own, though, this number can’t tell us what lies behind the gap</h3>
+  <div class="m-body"><p>In 2021, mothers still did <b data-draw="v" data-source="trend" data-field="妻÷夫" data-where="年=2021">—</b> times as much housework and childcare as fathers. The gap, <b data-draw="v" data-source="trend" data-field="妻と夫の差_表示" data-where="年=1996">—</b> a day in 1996, still stands at <b data-draw="v" data-source="trend" data-field="妻と夫の差_表示" data-where="年=2021">—</b>.</p><p>These figures, though, don’t include paid work. They tell us neither how much fathers work nor how far couples share the care of their children. The next chapters look at each in turn.</p></div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" id="ch2">
+ <div class="col lead">
+  <p class="kicker">2 — A husband’s day and a wife’s day</p>
+  <h2 id="ch2-h">Husbands and wives put in almost the same total hours.<br>But the mix is almost reversed</h2>
+  <div class="prose"><p>This is the average day of a dual-earner couple (both spouses employed, part-time work included) with a child under 6.</p></div>
+ </div>
+ <div class="wrap scrolly" data-fig="day">
+  <div class="sfig">
+   <p class="chart-title" id="title-day">A husband’s and a wife’s day: paid work, housework and childcare<span>Per day, 2021</span></p>
+   <div class="legend"><span><i style="background:var(--paid)"></i>Paid work and commuting</span><span><i style="background:var(--house)"></i>Housework, shopping and care</span><span><i style="background:var(--child)"></i>Childcare</span></div>
+   <div class="chart" id="fig-day" data-draw="day" data-source="day fulltime" data-embeddable>—</div>
+   <p class="note figcap">Daily average over the whole week. Married couples living with their children, both spouses employed, youngest child under 6. Both work 35+ hours = both usually work 35 hours or more a week. Source: Statistics Bureau of Japan, 2021 Survey on Time Use and Leisure Activities, Tables 10 and 38-1.</p>
+  </div>
+  <div class="steps">
+   <div class="step" data-i="0"><div class="card"><h4>Paid work and commuting</h4>Husbands: <b data-draw="v" data-source="day" data-field="仕事・通勤_表示" data-where="人=夫">—</b>. Wives: <b data-draw="v" data-source="day" data-field="仕事・通勤_表示" data-where="人=妻">—</b>. Husbands spend almost twice as long.</div></div>
+   <div class="step" data-i="1"><div class="card"><h4>Housework, shopping and care</h4>At home, it’s the other way round. Husbands: <b data-draw="v" data-source="day" data-field="家事など_表示" data-where="人=夫">—</b>. Wives: <b data-draw="v" data-source="day" data-field="家事など_表示" data-where="人=妻">—</b>.</div></div>
+   <div class="step" data-i="2"><div class="card"><h4>Childcare</h4>The same goes for childcare: husbands <b data-draw="v" data-source="day" data-field="育児_表示" data-where="人=夫">—</b>, wives <b data-draw="v" data-source="day" data-field="育児_表示" data-where="人=妻">—</b>.</div></div>
+   <div class="step" data-i="3"><div class="card"><h4>Total</h4>Add it all up and husbands work <b data-draw="v" data-source="day" data-field="総労働_表示" data-where="人=夫">—</b>, wives <b data-draw="v" data-source="day" data-field="総労働_表示" data-where="人=妻">—</b>. The split is reversed, but the totals are almost the same. Even so, wives work <b data-draw="v" data-source="day" data-field="総労働の差_表示" data-row="0">—</b> longer and have <b data-draw="v" data-source="day" data-field="自由時間の差_表示" data-row="0">—</b> less free time.</div></div>
+   <div class="step" data-i="4"><div class="card"><h4>If both work 35+ hours a week</h4>Even among couples who both work 35 hours or more a week, husbands do <b data-draw="v" data-source="fulltime" data-field="家事・育児_表示" data-where="区分=夫婦とも週35時間以上&amp;人=夫">—</b> of housework and childcare and wives <b data-draw="v" data-source="fulltime" data-field="家事・育児_表示" data-where="区分=夫婦とも週35時間以上&amp;人=妻">—</b>. The gap in total work widens to <b data-draw="v" data-source="fulltime" data-field="総労働の差_表示" data-where="区分=夫婦とも週35時間以上&amp;人=妻">—</b>.</div></div>
+  </div>
+ </div>
+ <div class="msg" id="msg2">
+  <p class="m-lab">What the totals show</p>
+  <h3 class="m-head">The gap in paid work largely explains the gap in housework.<br>But a gap remains even when both work 35+ hours a week</h3>
+  <div class="m-body"><p>In dual-earner couples, wives on average do half as much paid work as their husbands. Allowing for that, the gap in housework is largely explained. Yet even when both work 35 hours or more a week, wives do <b data-draw="v" data-source="fulltime" data-field="家事・育児の倍率（妻÷夫）" data-where="区分=夫婦とも週35時間以上&amp;人=妻">—</b> times as much housework and childcare as husbands, and the gap in total work actually widens.</p><p>Two questions remain. Do couples share the time spent directly caring for their children? And why is it the wife who cuts back on paid work?</p></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="ch" id="ch3">
+ <div class="col lead">
+  <p class="kicker">3 — Time with the children</p>
+  <h2 id="ch3-h">The gap is widest<br>in a child’s first year</h2>
+  <div class="prose"><p>How does the split change as children grow? Broken down by the age of the youngest child, the gap between husbands and wives is widest before the first birthday, and wives do more than husbands at every age.</p></div>
+ </div>
+ <div class="wrap scrolly center" data-fig="age" id="card-age">
+  <div class="sfig">
+   <p class="chart-title" id="title-age">Housework and childcare by age of youngest child<span>Per day, 2021</span></p>
+   <div class="legend"><span><i class="dot" style="background:var(--h)"></i>Husband</span><span><i class="dot" style="background:var(--w)"></i>Wife</span></div>
+   <div class="chart" id="fig-age" data-draw="age" data-source="age" data-embeddable>—</div>
+   <p class="note figcap">Daily average of housework and childcare (housework, nursing and care, shopping and childcare). Each age compares different couples in 2021. Source: Statistics Bureau of Japan, 2021 Survey on Time Use and Leisure Activities.</p>
+  </div>
+  <div class="steps">
+   <div class="step" data-i="0"><div class="card"><h4>Husbands</h4>Even with a baby under one, husbands spend <b data-draw="v" data-source="age" data-field="家事・育児_表示" data-where="末子の年齢=0歳&amp;人=夫">—</b> on housework and childcare. As children grow, it falls below an hour.</div></div>
+   <div class="step" data-i="1"><div class="card"><h4>Wives</h4>Wives spend <b data-draw="v" data-source="age" data-field="家事・育児_表示" data-where="末子の年齢=0歳&amp;人=妻">—</b> when the youngest child is under one. The gap is widest in that first year, and wives do far more than husbands at every age.</div></div>
+  </div>
+ </div>
+ <div class="col lead" style="margin-top:72px">
+  <h3 id="ch3-h2">Even at 8:30 p.m., when most husbands are home,<br>they are less than half as likely as wives to be caring for the children</h3>
+ </div>
+ <div class="wrap scrolly" data-fig="clock">
+  <div class="sfig">
+   <p class="chart-title" id="title-clock">Share caring for children, by time of day on weekdays<span>Dual earners, youngest child under 6, 2021</span></p>
+   <div class="legend"><span><i style="background:var(--h)"></i>Husbands caring for children</span><span><i style="background:var(--w)"></i>Wives caring for children</span><span class="lg-paid"><i style="background:#DAD7CC"></i>Husbands at work or commuting</span></div>
+   <div class="chart" id="fig-clock" data-draw="clock" data-source="clock" data-embeddable>—</div>
+   <p class="note figcap">Share of people doing each activity in each 15-minute slot on weekdays. Dual-earner husbands and wives with the youngest child under 6 (households living with grandparents included). Only one main activity is recorded per 15 minutes, so time spent cooking while keeping an eye on a child counts as housework. Source: Statistics Bureau of Japan, 2021 Survey on Time Use and Leisure Activities, time-of-day tables.</p>
+  </div>
+  <div class="steps">
+   <div class="step" data-i="0"><div class="card">We tracked the share of people caring for children in every 15-minute slot on weekdays. The wives’ line peaks in the morning and again in the evening; the husbands’ stays low.</div></div>
+   <div class="step" data-i="1"><div class="card">During the day, most husbands are at work or commuting. Even at 7 p.m., <b data-draw="v" data-source="clock" data-field="夫_仕事・通勤" data-where="時刻=19:00">—</b>% are still at work or on their way home.</div></div>
+   <div class="step" data-i="2"><div class="card">By 8:30 p.m., <b data-draw="v" data-source="clock" data-field="夫_仕事・通勤以外" data-where="時刻=20:30">—</b>% of husbands have finished work. Yet only <b data-draw="v" data-source="clock" data-field="夫_育児" data-where="時刻=20:30">—</b>% are caring for their children, against <b data-draw="v" data-source="clock" data-field="妻_育児" data-where="時刻=20:30">—</b>% of wives.</div></div>
+  </div>
+ </div>
+ <div class="msg" id="msg3">
+  <p class="m-lab">Finding 1</p>
+  <h3 class="m-head">The time spent directly caring for children falls heavily on wives.<br>The gap is widest in a child’s first year, and persists in the evening when husbands are home</h3>
+  <div class="m-body"><p>Husbands’ housework, shopping and care stays at <b data-draw="v" data-source="age" data-field="家事など" data-where="末子の年齢=15〜17歳&amp;人=夫">—</b>–<b data-draw="v" data-source="age" data-field="家事など" data-where="末子の年齢=1〜2歳&amp;人=夫">—</b> minutes a day, whatever the children’s age. Among couples with a baby under one, wives’ total work is also <b data-draw="v" data-source="age" data-field="総労働の差_表示" data-where="末子の年齢=0歳&amp;人=夫">—</b> longer.</p></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="ch" id="ch4">
+ <div class="col lead">
+  <p class="kicker">4 — The breadwinner role</p>
+  <h2 id="ch4-h">When wives go out to work,<br>the work at home doesn’t shift to husbands</h2>
+  <div class="prose"><p>What happens to a couple’s day when the wife takes a job?</p></div>
+ </div>
+ <div class="wrap scrolly center" data-fig="job" id="card-job">
+  <div class="sfig">
+   <p class="chart-title job-t" data-tot="0" id="title-job">How a couple’s day changes with the wife’s work<span>1 tile = 15 minutes, 1 column = 2 hours. Per day, youngest child under 6, 2021</span></p>
+   <p class="chart-title job-t" data-tot="1" id="title-job-total" hidden>Total work of husbands and wives, by the wife’s work status<span>Per day, youngest child under 6, 2021</span></p>
+   <div class="legend job-t" data-tot="0"><span><i style="background:var(--paid)"></i>Paid work and commuting</span><span><i style="background:var(--house)"></i>Housework, shopping and care</span><span><i style="background:var(--child)"></i>Childcare</span><span><i style="background:#D6D2C4"></i>Sleep, meals, free time, etc.</span></div>
+   <div class="legend job-t" data-tot="1" hidden><span><i class="dot" style="background:var(--h)"></i>Husband</span><span><i class="dot" style="background:var(--w)"></i>Wife</span></div>
+   <div class="chart" id="fig-job" data-draw="job" data-source="jobtotal" data-embeddable>—</div>
+   <p class="note figcap job-t" data-tot="1" hidden>Total work = paid work and commuting + housework, shopping and care + childcare. The vertical axis starts at 9 hours. Values for dual earners and for couples who both work 35+ hours match Chapter 2. Daily average over the whole week. Married couples living with their children, youngest child under 6, husband employed. Compares different couples at the same point in time. Source: Statistics Bureau of Japan, 2021 Survey on Time Use and Leisure Activities, Tables 10 and 38-1.</p>
+   <p class="note figcap job-t" data-tot="0">Outlined tiles mark time that differs from couples where the wife is not employed (the small inner square shows what that time was used for). Tiles group time by activity, not by time of day. Rounded to the nearest 15 minutes. Daily average over the whole week. Married couples living with their children, youngest child under 6, husband employed. Both work 35+ hours = both usually work 35 hours or more a week. Compares different couples at the same point in time. Source: Statistics Bureau of Japan, 2021 Survey on Time Use and Leisure Activities, Tables 10 and 38-1.</p>
+  </div>
+  <div class="steps">
+   <div class="step" data-i="0"><div class="card"><h4>Couples where the wife is not employed</h4>Each tile is 15 minutes; each column is 2 hours. From left to right, we add couples where the wife is not employed, dual earners, and couples who both work 35+ hours a week. The wife’s day is dominated by housework (<b data-draw="v" data-source="jobtotal" data-field="家事など_表示" data-where="区分=妻が仕事をもたない&amp;人=妻">—</b>) and childcare (<b data-draw="v" data-source="jobtotal" data-field="育児_表示" data-where="区分=妻が仕事をもたない&amp;人=妻">—</b>); the husband’s by paid work and commuting (<b data-draw="v" data-source="jobtotal" data-field="仕事・通勤_表示" data-where="区分=妻が仕事をもたない&amp;人=夫">—</b>).</div></div>
+   <div class="step" data-i="1"><div class="card"><h4>When the wife is employed</h4>Employed wives spend <b data-draw="v" data-abs data-source="jobtotal" data-field="仕事・通勤_差_表示" data-where="区分=共働き&amp;人=妻">—</b> more on paid work and commuting than wives without a job. Housework is down <b data-draw="v" data-abs data-source="jobtotal" data-field="家事など_差_表示" data-where="区分=共働き&amp;人=妻">—</b> and childcare <b data-draw="v" data-abs data-source="jobtotal" data-field="育児_差_表示" data-where="区分=共働き&amp;人=妻">—</b>, so housework and childcare together fall by <b data-draw="v" data-abs data-source="job" data-field="差_表示" data-where="人=妻">—</b>. The remaining time comes out of sleep, free time and the like, which shrink by <b data-draw="v" data-abs data-source="jobtotal" data-field="睡眠・自由時間など_差_表示" data-where="区分=共働き&amp;人=妻">—</b>.</div></div>
+   <div class="step" data-i="2"><div class="card"><h4>And husbands?</h4>Husbands’ days barely change: paid work and commuting <b data-draw="v" data-source="jobtotal" data-field="仕事・通勤_差_表示" data-where="区分=共働き&amp;人=夫">—</b>, housework <b data-draw="v" data-source="jobtotal" data-field="家事など_差_表示" data-where="区分=共働き&amp;人=夫">—</b>, childcare <b data-draw="v" data-source="jobtotal" data-field="育児_差_表示" data-where="区分=共働き&amp;人=夫">—</b>. Each change is roughly one tile (15 minutes).</div></div>
+   <div class="step" data-i="3"><div class="card"><h4>If both work 35+ hours a week</h4>Where both work 35 hours or more a week, wives spend <b data-draw="v" data-abs data-source="jobtotal" data-field="仕事・通勤_差_表示" data-where="区分=夫婦とも週35時間以上&amp;人=妻">—</b> more on paid work and commuting, <b data-draw="v" data-abs data-source="jobtotal" data-field="家事など_差_表示" data-where="区分=夫婦とも週35時間以上&amp;人=妻">—</b> less on housework, <b data-draw="v" data-abs data-source="jobtotal" data-field="育児_差_表示" data-where="区分=夫婦とも週35時間以上&amp;人=妻">—</b> less on childcare and <b data-draw="v" data-abs data-source="jobtotal" data-field="睡眠・自由時間など_差_表示" data-where="区分=夫婦とも週35時間以上&amp;人=妻">—</b> less on sleep, free time and the like. Husbands’ days, again, barely change.</div></div>
+   <div class="step" data-i="4"><div class="card"><h4>Looking at total work</h4>Where the wife is not employed, her total work is <b data-draw="v" data-source="jobtotal" data-field="相手との差_表示" data-where="区分=妻が仕事をもたない&amp;人=妻">—</b> than her husband’s. Among dual earners it is <b data-draw="v" data-source="jobtotal" data-field="相手との差_表示" data-where="区分=共働き&amp;人=妻">—</b>: the order flips. Where both work 35+ hours a week, the gap widens to <b data-draw="v" data-source="fulltime" data-field="総労働の差_表示" data-where="区分=夫婦とも週35時間以上&amp;人=妻">—</b>.</div></div>
+  </div>
+ </div>
+ <div class="col lead" style="margin-top:72px">
+  <h3 id="ch4-h2">Women do not work on equal terms with men</h3>
+ </div>
+ <div class="wrap scrolly center" data-fig="cond" id="card-cond">
+  <div class="sfig">
+   <p class="chart-title cond-t" data-st="0" id="title-nonreg">Share of employees in non-regular jobs<span>Employees excluding executives, 1996–2025</span></p>
+   <p class="chart-title cond-t" data-st="1" id="title-wage" hidden>Women’s wages (men = 100)<span>Excluding part-time and other short-hours workers, 1996–2025</span></p>
+   <div class="legend cond-t" data-st="0"><span><i style="background:var(--w)"></i>Women</span><span><i style="background:var(--h)"></i>Men</span></div>
+   <div class="legend cond-t" data-st="1" hidden><span><i style="background:var(--w)"></i>Women’s wages</span><span><i style="background:none;border-top:2px dashed var(--h);height:0;width:16px"></i>Men = 100</span></div>
+   <div class="chart" id="fig-cond" data-draw="cond" data-source="conditions" data-embeddable>—</div>
+   <p class="note figcap cond-t" data-st="0">Non-regular = part-time, casual (arubaito), dispatched, contract and similar workers. Figures for 1996–2001 come from February surveys (Special Survey of the Labour Force Survey) and those from 2002 are annual averages (Detailed Tabulation), so the series is not strictly continuous. Source: Statistics Bureau of Japan, Labour Force Survey.</p>
+   <p class="note figcap cond-t" data-st="1" hidden>Women’s monthly pay with men’s set at 100. Monthly scheduled earnings of full-time (non-short-hours) workers, excluding overtime and bonuses. The estimation method changed in 2020. Source: Ministry of Health, Labour and Welfare, 2025 Basic Survey on Wage Structure.</p>
+  </div>
+  <div class="steps">
+   <div class="step" data-i="0"><div class="card"><h4>Non-regular jobs</h4>Among women in employment, the share in non-regular jobs rose from <b data-draw="v" data-source="conditions" data-field="表示" data-where="指標=非正規の割合&amp;年=1996&amp;性=女">—</b> in 1996 to <b data-draw="v" data-source="conditions" data-field="表示" data-where="指標=非正規の割合&amp;年=2025&amp;性=女">—</b> in 2025. Men’s share also rose, from <b data-draw="v" data-source="conditions" data-field="表示" data-where="指標=非正規の割合&amp;年=1996&amp;性=男">—</b> to <b data-draw="v" data-source="conditions" data-field="表示" data-where="指標=非正規の割合&amp;年=2025&amp;性=男">—</b>, but women’s is still more than twice as high.</div></div>
+   <div class="step" data-i="1"><div class="card"><h4>Wages</h4>Even leaving out part-time and other short-hours workers, women’s monthly pay, with men’s set at 100, rose from <b data-draw="v" data-source="conditions" data-field="表示" data-where="指標=賃金格差&amp;年=1996">—</b> in 1996 to <b data-draw="v" data-source="conditions" data-field="表示" data-where="指標=賃金格差&amp;年=2025">—</b> in 2025. The gap has narrowed, but in 2025 women still earned <b data-draw="v" data-source="conditions" data-field="表示" data-where="指標=賃金&amp;年=2025&amp;性=女">—</b> a month against men’s <b data-draw="v" data-source="conditions" data-field="表示" data-where="指標=賃金&amp;年=2025&amp;性=男">—</b>.</div></div>
+  </div>
+ </div>
+ <div class="col lead" style="margin-top:72px">
+  <h3 id="ch4-h3">When wives are regular employees, husbands do a little more.<br>Still, only about a quarter</h3>
+ </div>
+ <div class="wrap scrolly center" data-fig="empjob" id="card-empjob">
+  <div class="sfig">
+   <p class="chart-title" id="title-empjob">Each spouse’s share of the couple’s housework and childcare (couple = 100)<span>Dual earners, husband a regular employee, youngest child under 6, 2021</span></p>
+   <div class="legend"><span><i style="background:var(--h)"></i>Husband</span><span><i style="background:var(--w)"></i>Wife</span></div>
+   <div class="chart" id="fig-empjob" data-draw="empjob" data-source="empjob" data-embeddable>—</div>
+   <p class="note figcap">Each spouse’s share of the couple’s combined housework and childcare time, set at 100. The dotted line marks the husband’s share when the wife is in non-regular work. Housework and childcare = housework, nursing and care, shopping and childcare. Daily average over the whole week. Married couples living with their children. Regular = regular staff or employees; non-regular = other employees. Source: Statistics Bureau of Japan, 2021 Survey on Time Use and Leisure Activities, Table 33-1.</p>
+  </div>
+  <div class="steps">
+   <div class="step" data-i="0"><div class="card"><h4>Wife in non-regular work</h4>Here the husband is a regular employee and the wife works part-time or in another non-regular job. With the couple’s housework and childcare set at 100, the husband does <b data-draw="v" data-source="empjob" data-field="夫の分担" data-where="妻の働き方=妻が非正規">—</b> and the wife <b data-draw="v" data-source="empjob" data-field="妻の分担" data-where="妻の働き方=妻が非正規">—</b>.</div></div>
+   <div class="step" data-i="1"><div class="card"><h4>Wife a regular employee</h4>When the wife is a regular employee too, the husband’s share rises to <b data-draw="v" data-source="empjob" data-field="夫の分担" data-where="妻の働き方=妻が正規">—</b> (<b data-draw="v" data-source="empjob" data-field="夫の分担の差_表示" data-where="妻の働き方=妻が正規">—</b>). Even so, the wife carries <b data-draw="v" data-source="empjob" data-field="妻の分担" data-where="妻の働き方=妻が正規">—</b>.</div></div>
+  </div>
+ </div>
+ <div class="msg" id="msg4">
+  <p class="m-lab">Finding 2</p>
+  <h3 class="m-head">The breadwinner role is not equally open to both parents.<br>When wives work, caregiving doesn’t shift to husbands</h3>
+  <div class="m-body"><p>When wives take a job, their housework and childcare falls by <b data-draw="v" data-abs data-source="job" data-field="差_表示" data-where="人=妻">—</b>. Husbands’ rises by just <b data-draw="v" data-abs data-source="job" data-field="差_表示" data-where="人=夫">—</b>. With paid work, housework and childcare added together, employed wives work <b data-draw="v" data-abs data-source="job" data-field="総労働の差_表示" data-where="人=妻">—</b> longer than wives without a job, and longer than their husbands. Even when the wife is a regular employee, the husband’s share of the couple’s housework and childcare is <b data-draw="v" data-source="empjob" data-field="夫の分担" data-where="妻の働き方=妻が正規">—</b> out of 100, about a quarter.</p><p>Working conditions are not equal either. <b data-draw="v" data-source="conditions" data-field="表示" data-where="指標=非正規の割合&amp;年=2025&amp;性=女">—</b> of women in employment are in non-regular jobs, and even excluding short-hours workers, women earn <b data-draw="v" data-source="conditions" data-field="表示" data-where="指標=賃金格差&amp;年=2025">—</b>% of what men earn.</p><p>One parent mainly earning while the other mainly cares is a choice that deserves respect. The problem is that the choice is not being made on equal terms.</p></div>
+ </div>
+ <div class="msg" id="msg5">
+  <p class="m-lab">Finding 3</p>
+  <h3 class="m-head">Tracking only fathers’ housework and childcare time<br>hides both of these problems</h3>
+  <div class="m-body"><p>Fathers’ housework and childcare time is now <b data-draw="v" data-source="trend" data-field="夫_1996年比" data-where="年=2021">—</b> times what it was 25 years ago, and <b data-draw="v" data-source="trend" data-field="目標との差_表示" data-where="年=2021">—</b> short of the target. But that number reveals none of the rest: that the two parents’ total work is almost equal, that time with the children is lopsided, and that the breadwinner role is not open to both.</p></div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="ch" id="ch5">
+ <div class="wrap">
+  <div><p class="kicker">5 — The path forward</p><h2 id="ch5-h">Three recommendations</h2></div>
+  <div class="recs">
+   <div class="rec" id="rec1"><div class="n">1<span class="em" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="rf"><p class="lab">Finding</p><p class="find">The time spent directly caring for children falls heavily on wives. The gap is widest in a child’s first year, and persists in the evening when husbands are home.</p></div><div class="rd"><p class="lab">Recommendation</p><p class="do">Make it easier for fathers to share childcare in the first year. Measure parental leave by how long it lasts, not just whether it was taken.</p></div><div class="rh"><p class="lab">What to change</p><p class="how">The target for private-sector men’s parental leave uptake (85% by 2030)<sup>*</sup> sets no minimum length. Add the same “two weeks or more” condition used in the target for public servants. Pilot leave schemes that give each parent a period of caring for the child alone.</p></div><p class="who">Cabinet Office; Ministry of Health, Labour and Welfare</p></div>
+   <div class="rec" id="rec2"><div class="n">2<span class="em" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="rf"><p class="lab">Finding</p><p class="find">The breadwinner role is not equally open to both parents. When wives work, caregiving doesn’t shift to husbands.</p></div><div class="rd"><p class="lab">Recommendation</p><p class="do">Raise mothers’ earning power so that either parent can be the main breadwinner.</p></div><div class="rh"><p class="lab">What to change</p><p class="how">When reviewing the plan, report mothers’ share of household income, the gender wage gap and the share of women in non-regular jobs alongside the childcare indicators. Add pathways back from part-time and non-regular work to regular jobs after parental leave to the measures in Area 3 of the Sixth Basic Plan.</p></div><p class="who">Cabinet Office (Sixth Basic Plan for Gender Equality, Area 3); Ministry of Health, Labour and Welfare</p></div>
+   <div class="rec" id="rec3"><div class="n">3<span class="em" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="rf"><p class="lab">Finding</p><p class="find">The measure the government has tracked, fathers’ housework and childcare time, hides both of these problems.</p></div><div class="rd"><p class="lab">Recommendation</p><p class="do">Report each parent’s total work (paid work plus housework and childcare) and its breakdown, not just fathers’ housework and childcare time.</p></div><div class="rh"><p class="lab">What to change</p><p class="how">For couples with a child under 6, publish for each parent: total work and its breakdown, time spent on childcare and how it is split, and free time. Add mothers’ share of household income. Make fathers’ housework and childcare time one line within this, not the headline.</p></div><p class="who">Cabinet Office (next review of the Sixth Plan); Statistics Bureau of Japan</p></div>
+  </div>
+  <div class="note sup" style="margin-top:16px;max-width:1100px">
+   <p>* Parental leave uptake among private-sector men is rising, from 40.5% in FY2024 to 50.9% in FY2025, but about four in ten men who took leave took less than two weeks (FY2023).</p>
+  </div>
+ </div>
+</section>
+
+<!-- 6 tool -->
+<section class="ch" id="flourish">
+ <div class="col lead">
+  <p class="kicker">Appendix — A chart built in Flourish</p>
+  <h2 id="flourish-h">Who does each task on an average day?</h2>
+  <div class="prose"><p>The chart shows the share of fathers and mothers who did each household and childcare task on an average day (a weekly average), among married couples living with their children whose youngest child is under 6, in 2021. For every task, mothers are two to five times as likely as fathers to do it: 82% of mothers cook or clear up on an average day, against 27% of fathers, and 64% do laundry, against 12%.</p></div>
+ </div>
+ <div class="wrap">
+  <figure style="margin:0;max-width:900px">
+   <img src="flourish_tasks.png" alt="Connected dot plot. Share of fathers and mothers who did each task on an average day: cooking and clearing up, fathers 27%, mothers 82%; cleaning and tidying 17% and 52%; laundry and clothes 12% and 64%; shopping 20% and 42%; feeding, bathing, diapers 32% and 77%; playing with young children 25% and 49%; taking children to and from places 13% and 41%." width="1250" height="1120" style="display:block;width:100%;height:auto;background:#fff;border:1px solid #C2C0B6;border-radius:6px">
+   <figcaption class="note figcap" style="margin-top:12px">Built in Flourish and shown here as an image. <a href="https://public.flourish.studio/visualisation/31241538/">Open the interactive chart on Flourish ↗</a><br>Source: Statistics Bureau of Japan, 2021 Survey on Time Use and Leisure Activities, Questionnaire B, Tables 18-2 and 18-3.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="tool" id="tool">
+ <div class="wrap">
+  <div class="col lead" style="padding:0;margin:0 0 36px"><p class="kicker">6 — Your day</p><h2 id="tool-h">Map your day</h2>
+  <div class="prose"><p>Enter how the two of you spend your day and compare it with couples like you across Japan. Answer the three questions below to see the results alongside.</p></div></div>
+  <div class="my-grid">
+   <div class="my-q">
+    <div class="q"><p class="q-n">1</p><div><h3 class="q-h">How old is your youngest child?</h3>
+     <div class="chips" data-q="age"><button type="button" data-v="0歳">Under 1</button><button type="button" data-v="1〜2歳">1–2</button><button type="button" data-v="3〜5歳" aria-pressed="true">3–5</button><button type="button" data-v="6〜8歳">6–8</button><button type="button" data-v="9〜11歳">9–11</button><button type="button" data-v="12〜14歳">12–14</button><button type="button" data-v="15〜17歳">15–17</button><button type="button" data-v="18歳以上">18 or older</button></div></div></div>
+    <div class="q"><p class="q-n">2</p><div><h3 class="q-h">Which of you works?</h3>
+     <div class="chips" data-q="work"><button type="button" data-v="共働き" aria-pressed="true">We both work</button><button type="button" data-v="夫のみ有業">Only the husband works</button><button type="button" data-v="妻のみ有業">Only the wife works</button></div></div></div>
+    <div class="q"><p class="q-n">3</p><div><h3 class="q-h">How do you spend your day?</h3>
+     <p class="q-sub">We start you off with the national average for couples like you. Use − and + to change each by 15 minutes. You can rename yourselves, too.</p>
+     <div class="tabs" role="group" aria-label="Which day to build"><button type="button" data-mode="now" aria-pressed="true">Your day now</button><button type="button" data-mode="ideal" aria-pressed="false">Your ideal day</button></div>
+     <div class="people">
+      <div class="person"><input class="name" id="my-na" type="text" value="Husband" maxlength="12" aria-label="First person’s name">
+       <div class="row"><span class="lab"><i style="background:var(--paid)"></i>Paid work &amp; commuting</span><button type="button" class="stp" data-p="a" data-k="paid" data-d="-15" aria-label="Reduce first person’s paid work by 15 minutes">−</button><b data-draw="myval" data-p="a" data-k="paid">—</b><button type="button" class="stp" data-p="a" data-k="paid" data-d="15" aria-label="Add 15 minutes to first person’s paid work">＋</button></div>
+       <div class="row"><span class="lab"><i style="background:var(--house)"></i>Housework &amp; shopping</span><button type="button" class="stp" data-p="a" data-k="house" data-d="-15" aria-label="Reduce first person’s housework by 15 minutes">−</button><b data-draw="myval" data-p="a" data-k="house">—</b><button type="button" class="stp" data-p="a" data-k="house" data-d="15" aria-label="Add 15 minutes to first person’s housework">＋</button></div>
+       <div class="row"><span class="lab"><i style="background:var(--child)"></i>Childcare</span><button type="button" class="stp" data-p="a" data-k="child" data-d="-15" aria-label="Reduce first person’s childcare by 15 minutes">−</button><b data-draw="myval" data-p="a" data-k="child">—</b><button type="button" class="stp" data-p="a" data-k="child" data-d="15" aria-label="Add 15 minutes to first person’s childcare">＋</button></div>
+      </div>
+      <div class="person"><input class="name" id="my-nb" type="text" value="Wife" maxlength="12" aria-label="Second person’s name">
+       <div class="row"><span class="lab"><i style="background:var(--paid)"></i>Paid work &amp; commuting</span><button type="button" class="stp" data-p="b" data-k="paid" data-d="-15" aria-label="Reduce second person’s paid work by 15 minutes">−</button><b data-draw="myval" data-p="b" data-k="paid">—</b><button type="button" class="stp" data-p="b" data-k="paid" data-d="15" aria-label="Add 15 minutes to second person’s paid work">＋</button></div>
+       <div class="row"><span class="lab"><i style="background:var(--house)"></i>Housework &amp; shopping</span><button type="button" class="stp" data-p="b" data-k="house" data-d="-15" aria-label="Reduce second person’s housework by 15 minutes">−</button><b data-draw="myval" data-p="b" data-k="house">—</b><button type="button" class="stp" data-p="b" data-k="house" data-d="15" aria-label="Add 15 minutes to second person’s housework">＋</button></div>
+       <div class="row"><span class="lab"><i style="background:var(--child)"></i>Childcare</span><button type="button" class="stp" data-p="b" data-k="child" data-d="-15" aria-label="Reduce second person’s childcare by 15 minutes">−</button><b data-draw="myval" data-p="b" data-k="child">—</b><button type="button" class="stp" data-p="b" data-k="child" data-d="15" aria-label="Add 15 minutes to second person’s childcare">＋</button></div>
+      </div>
+     </div>
+     <div class="my-acts"><button type="button" class="lnk" data-my="swap">Swap your times</button><button type="button" class="lnk" data-my="even">Split housework and childcare evenly</button><button type="button" class="lnk" data-my="avg">Reset to the national average</button></div>
+    </div></div>
+   </div>
+   <div class="my-out">
+    <p class="chart-title" data-draw="mytitle">—</p>
+    <div class="legend"><span><i style="background:var(--paid)"></i>Paid work &amp; commuting</span><span><i style="background:var(--house)"></i>Housework &amp; shopping</span><span><i style="background:var(--child)"></i>Childcare</span><span><i style="background:#D6D2C4"></i>Sleep, free time, etc.</span></div>
+    <div class="chart-s" id="fig-my" data-draw="mychart" data-source="base myplan">—</div>
+    <p class="my-sum" data-draw="mysum">—</p>
+    <button type="button" class="pill" data-my="save">Save</button>
+    <p class="note" id="my-saved" hidden style="margin-top:10px">Saved. Only you can see what you save.</p>
+    <p class="note warn" id="my-unsaved" hidden style="margin-top:10px">Couldn’t save.</p>
+    <p class="note" style="margin-top:10px">1 tile = 15 minutes. The dotted line marks the national average total for couples like you. Total = paid work and commuting + housework, shopping and care + childcare. Unless you save, your entries disappear when you close the page. Couples where only the wife works are few in the survey, so their national averages group the youngest child’s age into under 6, 6–9, 10–14 and 15 or older (9–11 uses the 10–14 figure).</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 appendix -->
+<section class="ch" id="appendix">
+ <div class="wrap">
+  <div class="col" style="padding:0;max-width:820px;margin:0">
+   <details id="limits"><summary>Assumptions and limitations</summary><ul>
+    <li>Figures are daily averages over the whole week (weekdays and weekends) and include everyone, whether or not they have a job.</li>
+    <li>“Total work” is paid work and commuting, housework, nursing and care, shopping and childcare combined. It excludes sleep, meals and free time.</li>
+    <li>The data cover married couples living with their children. Single-parent households and unmarried or same-sex couples are not included.</li>
+    <li>The chart by age does not follow the same couples over time; it compares different couples in 2021.</li>
+    <li>That it is desirable for both parents to be involved in their children’s direct care, and that it is fair for either parent to be able to take on either role, are judgments rather than data. The data show how far we are from them.</li>
+   </ul></details>
+   <details id="sources"><summary>Sources</summary><ul>
+    <li>Statistics Bureau of Japan, 2021 Survey on Time Use and Leisure Activities: Questionnaire A time-series Table 10; time-use Tables 32-1, 33-1 and 38-1; time-of-day Table 18 (<a href="https://www.e-stat.go.jp/stat-search/files?page=1&amp;toukei=00200533&amp;tstat=000001158160">e-Stat</a>)</li>
+    <li>Target: Cabinet Office, Fourth Basic Plan for Gender Equality (2015)</li>
+    <li>Non-regular share: Statistics Bureau of Japan, Labour Force Survey, long-term series Table 9 (1996–2001, February special surveys) and Table 10 (annual averages for 2002–2025, Detailed Tabulation) (e-Stat)</li>
+    <li>Wages: Ministry of Health, Labour and Welfare, 2025 Basic Survey on Wage Structure, summary of results, Table 1 and Appendix Table 1 (1996–2025)</li>
+    <li>Share of dual-earner couples: Statistics Bureau of Japan, Labour Force Survey (couples where the husband is an employee, 1986 and 2021), as cited in the original policy briefing, “Housework and childcare policy briefing” (December 2026)</li>
+    <li>Parental leave uptake and length: Ministry of Health, Labour and Welfare, Basic Survey of Employment Equality (FY2023–FY2025)</li>
+   </ul></details>
+  </div>
+ </div>
+</section>
+<footer class="wrap"><p class="note">How do Japanese couples raising children spend their day? · Data: Statistics Bureau of Japan, Survey on Time Use and Leisure Activities</p></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
