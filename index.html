@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>.ws [hidden]{display:none!important}@media screen and (min-width:901px){.ws #card-job .card{max-width:clamp(340px,calc(20px + 22vw),560px)}.ws #card-job .sfig{padding-left:calc(clamp(340px,calc(20px + 22vw),560px) + clamp(40px,3vw,72px))}}html,body{margin:0;background:#FAF9F5}:root{--font-anthropic-serif:"Source Serif 4";--font-anthropic-sans:"Inter"}</style>
+<style>.ws .figlead{font-family:var(--serif);font-size:clamp(17px,calc(8px + .7vw),22px);line-height:1.5;color:var(--ink);margin:14px 0 0;text-wrap:pretty}.ws [hidden]{display:none!important}@media screen and (min-width:901px){.ws #card-job .card{max-width:clamp(340px,calc(20px + 22vw),560px)}.ws #card-job .sfig{padding-left:calc(clamp(340px,calc(20px + 22vw),560px) + clamp(40px,3vw,72px))}}html,body{margin:0;background:#FAF9F5}:root{--font-anthropic-serif:"Source Serif 4";--font-anthropic-sans:"Inter"}</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="data.js"></script>
 <script src="shim.js"></script>
@@ -69,14 +69,14 @@
  <div class="col lead">
   <p class="kicker">2 — A husband’s day and a wife’s day</p>
   <h2 id="ch2-h">Husbands and wives put in almost the same total hours.<br>But the mix is nearly reversed</h2>
-  <div class="prose"><p>This is the average day of a dual-earner couple (both spouses employed, part-time work included) with a child under 6.</p></div>
+  
  </div>
  <div class="wrap scrolly" data-fig="day">
   <div class="sfig">
    <p class="chart-title" id="title-day">A husband’s and a wife’s day: paid work, housework and childcare<span>Per day, 2021</span></p>
    <div class="legend"><span><i style="background:var(--paid)"></i>Paid work and commuting</span><span><i style="background:var(--house)"></i>Housework, shopping and care</span><span><i style="background:var(--child)"></i>Childcare</span></div>
    <div class="chart" id="fig-day" data-draw="day" data-source="day fulltime" data-embeddable>—</div>
-   <p class="note figcap">Daily average over the whole week. Married couples living with their children, both spouses employed, youngest child under 6. Both work 35+ hours = both usually work 35 hours or more a week. Source: Statistics Bureau of Japan, 2021 Survey on Time Use and Leisure Activities, Tables 10 and 38-1.</p>
+   <p class="figlead">This is the average day of a dual-earner couple (both spouses employed, part-time work included) with a child under 6.</p><p class="note figcap">Daily average over the whole week; married couples living with their children. Both work 35+ hours = both usually work 35 hours or more a week. Source: Statistics Bureau of Japan, 2021 Survey on Time Use and Leisure Activities, Tables 10 and 38-1.</p>
   </div>
   <div class="steps">
    <div class="step" data-i="0"><div class="card"><h4>Paid work and commuting</h4>Husbands: <b data-draw="v" data-source="day" data-field="仕事・通勤_表示" data-where="人=夫">—</b>. Wives: <b data-draw="v" data-source="day" data-field="仕事・通勤_表示" data-where="人=妻">—</b>. Husbands spend almost twice as long.</div></div>
