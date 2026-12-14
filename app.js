@@ -392,7 +392,7 @@ const now0 = performance.now();
 PEOPLE.forEach((_, pi) => GROUPS.forEach((_, bi) => { const k = pi * 3 + bi, v = seen && st >= showAt(pi, bi); if (v) { if (!A.t[k]) A.t[k] = now0; } else A.t[k] = 0; }));
 const W = el.clientWidth || 900, narrow = W < 640;
 const s = txtScale();
-const L = (narrow ? 64 : 96) * s, G = narrow ? 14 : 30, head = 42 * s, textW = 110 * s, textH = 110 * s, gapP = 18;
+const L = (narrow ? 64 : 112) * s, G = narrow ? 14 : 30, head = 42 * s, textW = 36 * s, textH = 36 * s, gapP = 18;
 let vh = (window.innerHeight || 900) * 0.8 - 190 * s;
 const room = narrow ? null : frameRoom(el); if (room != null) vh = room;
 const pitch = Math.max(6, Math.min(44, (W - L - 2 * G) / 36, (vh - head - textW - textH - gapP) / 16)), cs = pitch - 2;
@@ -438,7 +438,7 @@ else lines.push([`${narrow ? 'Work' : 'Paid work'} ${shortT(r['仕事・通勤_�
 }
 const tg = gb.append('g').attr('class', 'jg-tot');
 fit(txt(tg, x0, ty, `Total ${shortT(r['合計_表示'])}`, {size: narrow ? 14 : 17, weight: 700, fill: C.ink}), bw + G - 10);
-lines.forEach(([t, sz, w, c], li) => fit(txt(gb.append('g').attr('class', 'jg-leg').attr('data-grp', Math.min(li, 2)), x0, ty + (23 + li * 19) * s, t, {size: narrow ? sz - 2 : sz, weight: w, fill: c}), bw + G - 10));
+[].forEach(([t, sz, w, c], li) => fit(txt(gb.append('g').attr('class', 'jg-leg').attr('data-grp', Math.min(li, 2)), x0, ty + (23 + li * 19) * s, t, {size: narrow ? sz - 2 : sz, weight: w, fill: c}), bw + G - 10));
 });
 });
 const token = A.run = A.run + 1;
