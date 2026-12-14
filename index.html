@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>html,body{margin:0;background:#FAF9F5}:root{--font-anthropic-serif:"Source Serif 4";--font-anthropic-sans:"Inter"}</style>
+<style>.ws [hidden]{display:none!important}@media screen and (min-width:901px){.ws #card-job .card{max-width:clamp(340px,calc(20px + 22vw),560px)}.ws #card-job .sfig{padding-left:calc(clamp(340px,calc(20px + 22vw),560px) + clamp(40px,3vw,72px))}}html,body{margin:0;background:#FAF9F5}:root{--font-anthropic-serif:"Source Serif 4";--font-anthropic-sans:"Inter"}</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="data.js"></script>
 <script src="shim.js"></script>
@@ -144,13 +144,13 @@
  </div>
  <div class="wrap scrolly center" data-fig="job" id="card-job">
   <div class="sfig">
-   <p class="chart-title job-t" data-tot="0" id="title-job">How a couple’s day changes with the wife’s work<span>1 tile = 15 minutes, 1 column = 2 hours. Per day, youngest child under 6, 2021</span></p>
+   <p class="chart-title job-t" data-tot="0" id="title-job">How a couple’s day changes with the wife’s work<span>1 tile = 15 minutes · youngest child under 6, 2021</span></p>
    <p class="chart-title job-t" data-tot="1" id="title-job-total" hidden>Total work of husbands and wives, by the wife’s work status<span>Per day, youngest child under 6, 2021</span></p>
    <div class="legend job-t" data-tot="0"><span><i style="background:var(--paid)"></i>Paid work and commuting</span><span><i style="background:var(--house)"></i>Housework, shopping and care</span><span><i style="background:var(--child)"></i>Childcare</span><span><i style="background:#D6D2C4"></i>Sleep, meals, free time, etc.</span></div>
    <div class="legend job-t" data-tot="1" hidden><span><i class="dot" style="background:var(--h)"></i>Husband</span><span><i class="dot" style="background:var(--w)"></i>Wife</span></div>
    <div class="chart" id="fig-job" data-draw="job" data-source="jobtotal" data-embeddable>—</div>
    <p class="note figcap job-t" data-tot="1" hidden>Total work = paid work and commuting + housework, shopping and care + childcare. The vertical axis starts at 9 hours. Values for dual earners and for couples who both work 35+ hours match Chapter 2. Daily average over the whole week. Married couples living with their children, youngest child under 6, husband employed. Compares different couples at the same point in time. Source: Statistics Bureau of Japan, 2021 Survey on Time Use and Leisure Activities, Tables 10 and 38-1.</p>
-   <p class="note figcap job-t" data-tot="0">Outlined tiles mark time that differs from couples where the wife is not employed (the small inner square shows what that time was used for). Tiles group time by activity, not by time of day. Rounded to the nearest 15 minutes. Daily average over the whole week. Married couples living with their children, youngest child under 6, husband employed. Both work 35+ hours = both usually work 35 hours or more a week. Compares different couples at the same point in time. Source: Statistics Bureau of Japan, 2021 Survey on Time Use and Leisure Activities, Tables 10 and 38-1.</p>
+   <p class="note figcap job-t" data-tot="0">Outlined tiles: time that differs from couples where the wife is not employed (inner square = what it was used for). Daily average, rounded to 15 minutes. Source: Statistics Bureau of Japan, 2021 Survey on Time Use and Leisure Activities.</p>
   </div>
   <div class="steps">
    <div class="step" data-i="0"><div class="card"><h4>Couples where the wife is not employed</h4>Each tile is 15 minutes; each column is 2 hours. From left to right, we add couples where the wife is not employed, dual earners, and couples who both work 35+ hours a week. The wife’s day is dominated by housework (<b data-draw="v" data-source="jobtotal" data-field="家事など_表示" data-where="区分=妻が仕事をもたない&amp;人=妻">—</b>) and childcare (<b data-draw="v" data-source="jobtotal" data-field="育児_表示" data-where="区分=妻が仕事をもたない&amp;人=妻">—</b>); the husband’s by paid work and commuting (<b data-draw="v" data-source="jobtotal" data-field="仕事・通勤_表示" data-where="区分=妻が仕事をもたない&amp;人=夫">—</b>).</div></div>
