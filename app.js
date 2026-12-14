@@ -749,8 +749,8 @@ dash.draw('mytitle', el => { el.textContent = MY.mode === 'ideal' ? 'Your ideal 
 dash.draw('mychart', el => {
 const A0 = myAvg(), s = myCur(); if (!A0 || !s) { wait(el, 'base'); return; }
 dash.data('myplan');
-const W = el.clientWidth || 560, narrow = W < 460;
-const L = narrow ? 64 : 84, Rr = narrow ? 0 : 160, pitch = Math.max(8, Math.min(22, (W - L - Rr) / 24)), cs = pitch - 2, bh = pitch * 4;
+const W = el.clientWidth || 560, sc = Math.max(1, Math.min(1.3, (window.innerWidth || 1440) / 1440)), mctx = document.createElement('canvas').getContext('2d'), ff = getComputedStyle(el).fontFamily, tw = (t, sz, wt) => { mctx.font = `${wt} ${sz * sc}px ${ff}`; return mctx.measureText(t).width; };
+const L = Math.ceil(Math.max(...MY.names.map(n => tw(n, 17, 700)))) + 16, RrW = Math.ceil(Math.max(tw('Total 24h 45m', 16, 700), tw('Paid work + housework & childcare', 12, 400))) + 24; const narrow = W < 460 || (W - L - RrW) / 24 < 11; const Rr = narrow ? 0 : RrW, pitch = Math.max(8, Math.min(22, (W - L - Rr) / 24)), cs = pitch - 2, bh = pitch * 4;
 const rowH = bh + (narrow ? 58 : 44), H = 22 + rowH * 2;
 const svg = svgIn(el, W, H, 'The two of you: a day in tiles');
 [0, 6, 12, 18, 24].forEach(h => txt(svg, L + h * pitch - (h === 24 ? 2 : 0), 8, h ? h + 'h' : '0', {size: 12, fill: C.mut, anchor: h === 0 ? 'start' : h === 24 ? 'end' : 'middle'}));
